@@ -1,0 +1,297 @@
+:root {
+  --navy-950: #07122b;
+  --navy-900: #0c1d44;
+  --navy-800: #132c5e;
+  --navy-700: #1d4082;
+  --navy-600: #2753a6;
+  --navy-500: #3366cc;
+  --navy-100: #e8effc;
+  --navy-50: #f3f7fe;
+  --ice-400: #3b82f6;
+  --ice-300: #93c5fd;
+  --ice-200: #bfdbfe;
+  --bg-page: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text-primary: #0c1d44;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --border-subtle: rgba(19, 44, 94, 0.12);
+  --border-strong: rgba(19, 44, 94, 0.28);
+  --surface-card: #ffffff;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 35% at 15% 0%, rgba(19, 44, 94, 0.05), transparent 65%),
+    radial-gradient(ellipse 60% 35% at 88% 4%, rgba(39, 83, 166, 0.05), transparent 60%),
+    #ffffff;
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+/* Monochrome Icon Standard */
+.mono-icon {
+  stroke: currentColor;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--navy-700);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Layout Containers */
+.container {
+  width: min(1240px, 92vw);
+  margin-inline: auto;
+}
+
+/* White Surface Card with Crisp Navy Border */
+.navy-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(12, 29, 68, 0.06);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.navy-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 36px rgba(12, 29, 68, 0.09);
+}
+
+/* 3D Perspective Tilt Card */
+.tilt-stage {
+  perspective: 1200px;
+}
+
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  will-change: transform;
+}
+
+.tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(19, 44, 94, 0.06),
+    transparent 55%
+  );
+  opacity: var(--sheen, 0);
+  transition: opacity 0.25s ease;
+}
+
+.tilt-card:hover {
+  --sheen: 1;
+}
+
+.tilt-depth-1 {
+  transform: translateZ(14px);
+}
+
+.tilt-depth-2 {
+  transform: translateZ(26px);
+}
+
+/* 3D Isometric Architecture Stack */
+.stack-3d-viewport {
+  perspective: 1400px;
+  padding-block: 16px;
+}
+
+.stack-3d-layer {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(6deg) rotateY(-4deg) translateZ(0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease;
+  cursor: pointer;
+}
+
+.stack-3d-layer:hover,
+.stack-3d-layer.is-active {
+  transform: rotateX(0deg) rotateY(0deg) translateZ(18px) translateX(6px);
+  border-color: var(--navy-800);
+  background: var(--navy-50);
+}
+
+/* Motion & Floating Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+
+  .fade-slide-up {
+    animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Photo & Illustration Frame */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--navy-950);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.025);
+}
+
+.photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 18, 43, 0.04) 0%,
+    rgba(7, 18, 43, 0.2) 66%,
+    rgba(7, 18, 43, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.photo-caption {
+  position: absolute;
+  inset-inline: 14px;
+  inset-block-end: 12px;
+  z-index: 2;
+  font-size: 0.78rem;
+  color: #f8fafc;
+  letter-spacing: 0.01em;
+}
+
+/* Code Blocks (High-Contrast Navy Console on White Page) */
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.65;
+  background: var(--navy-950);
+  border: 1px solid var(--navy-800);
+  border-radius: 12px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+/* Navy Pills & Badges */
+.badge-navy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--navy-100);
+  border: 1px solid rgba(19, 44, 94, 0.18);
+  color: var(--navy-800);
+}
+
+/* Accessible Tabs */
+.tab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.tab-btn:hover {
+  color: var(--navy-900);
+  background: var(--navy-50);
+}
+
+.tab-btn[aria-selected='true'] {
+  color: #ffffff;
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--navy-700);
+}

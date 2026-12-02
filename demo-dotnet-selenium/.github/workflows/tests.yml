@@ -1,0 +1,31 @@
+name: SauceDemo Selenium CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore & Build
+        run: dotnet build --configuration Release
+      - name: Run Selenium Tests (Headless)
+        env:
+          TestSettings__Headless: "true"
+        run: dotnet test --no-build --configuration Release --logger "trx;LogFileName=results.trx"
+      - name: Upload Test Results & Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts
+          path: |
+            **/TestResults/*.trx
+            **/screenshots/*.png

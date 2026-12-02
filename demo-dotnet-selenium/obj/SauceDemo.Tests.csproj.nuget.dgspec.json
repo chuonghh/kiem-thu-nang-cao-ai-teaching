@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/chuonghh/Library/CloudStorage/GoogleDrive-chuonghh@fpt.edu.vn/My Drive/Tài nguyên GV/SOF3091- Kiểm thử nâng cao bằng AI/Slide/kiem-thu-nang-cao-ai-teaching/demo-dotnet-selenium/SauceDemo.Tests.csproj": {}
+  },
+  "projects": {
+    "/Users/chuonghh/Library/CloudStorage/GoogleDrive-chuonghh@fpt.edu.vn/My Drive/Tài nguyên GV/SOF3091- Kiểm thử nâng cao bằng AI/Slide/kiem-thu-nang-cao-ai-teaching/demo-dotnet-selenium/SauceDemo.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/chuonghh/Library/CloudStorage/GoogleDrive-chuonghh@fpt.edu.vn/My Drive/Tài nguyên GV/SOF3091- Kiểm thử nâng cao bằng AI/Slide/kiem-thu-nang-cao-ai-teaching/demo-dotnet-selenium/SauceDemo.Tests.csproj",
+        "projectName": "SauceDemo.Tests",
+        "projectPath": "/Users/chuonghh/Library/CloudStorage/GoogleDrive-chuonghh@fpt.edu.vn/My Drive/Tài nguyên GV/SOF3091- Kiểm thử nâng cao bằng AI/Slide/kiem-thu-nang-cao-ai-teaching/demo-dotnet-selenium/SauceDemo.Tests.csproj",
+        "packagesPath": "/Users/chuonghh/.nuget/packages/",
+        "outputPath": "/Users/chuonghh/Library/CloudStorage/GoogleDrive-chuonghh@fpt.edu.vn/My Drive/Tài nguyên GV/SOF3091- Kiểm thử nâng cao bằng AI/Slide/kiem-thu-nang-cao-ai-teaching/demo-dotnet-selenium/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/chuonghh/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "11.0.100"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "DotNetSeleniumExtras.WaitHelpers": {
+              "target": "Package",
+              "version": "[3.11.0, )"
+            },
+            "Microsoft.Extensions.Configuration": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Configuration.Binder": {
+              "target": "Package",
+              "version": "[8.0.2, )"
+            },
+            "Microsoft.Extensions.Configuration.EnvironmentVariables": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Configuration.Json": {
+              "target": "Package",
+              "version": "[8.0.1, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.11.1, )"
+            },
+            "NUnit": {
+              "target": "Package",
+              "version": "[4.2.2, )"
+            },
+            "NUnit3TestAdapter": {
+              "target": "Package",
+              "version": "[4.6.0, )"
+            },
+            "Selenium.Support": {
+              "target": "Package",
+              "version": "[4.26.1, )"
+            },
+            "Selenium.WebDriver": {
+              "target": "Package",
+              "version": "[4.26.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.34, 8.0.34]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/11.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

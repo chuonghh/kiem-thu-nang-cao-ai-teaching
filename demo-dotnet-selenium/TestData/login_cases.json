@@ -1,0 +1,44 @@
+[
+  {
+    "CaseName": "Valid_StandardUser",
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "ExpectSuccess": true,
+    "ExpectedError": ""
+  },
+  {
+    "CaseName": "Valid_ProblemUser",
+    "Username": "problem_user",
+    "Password": "secret_sauce",
+    "ExpectSuccess": true,
+    "ExpectedError": ""
+  },
+  {
+    "CaseName": "Error_LockedOutUser",
+    "Username": "locked_out_user",
+    "Password": "secret_sauce",
+    "ExpectSuccess": false,
+    "ExpectedError": "Sorry, this user has been locked out."
+  },
+  {
+    "CaseName": "Error_WrongPassword",
+    "Username": "standard_user",
+    "Password": "wrong_password_123",
+    "ExpectSuccess": false,
+    "ExpectedError": "Username and password do not match"
+  },
+  {
+    "CaseName": "Boundary_EmptyUsername",
+    "Username": "",
+    "Password": "secret_sauce",
+    "ExpectSuccess": false,
+    "ExpectedError": "Username is required"
+  },
+  {
+    "CaseName": "Boundary_EmptyPassword",
+    "Username": "standard_user",
+    "Password": "",
+    "ExpectSuccess": false,
+    "ExpectedError": "Password is required"
+  }
+]

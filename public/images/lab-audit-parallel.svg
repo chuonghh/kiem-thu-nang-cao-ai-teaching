@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Phòng Lab Thực Hành: Bắt Lỗi AI và Chạy Song Song Đa Luồng">
+  <defs>
+    <radialGradient id="bgGlow1" cx="22%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#1c3f82" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#061024" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="78%" cy="68%" r="55%">
+      <stop offset="0%" stop-color="#132c5e" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#061024" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bgBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040b1a" />
+      <stop offset="50%" stop-color="#061024" />
+      <stop offset="100%" stop-color="#091733" />
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#132c5e" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#091733" stop-opacity="0.92" />
+    </linearGradient>
+    <linearGradient id="iceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#93c5fd" />
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#f87171" />
+    </linearGradient>
+    <filter id="glowBlue" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="shadowCard" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#020617" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="url(#bgBase)" />
+  <rect width="1280" height="720" fill="url(#bgGlow1)" />
+  <rect width="1280" height="720" fill="url(#bgGlow2)" />
+
+  <!-- Subtle Perspective Grid -->
+  <g stroke="#60a5fa" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="120" x2="1280" y2="120" />
+    <line x1="0" y1="240" x2="1280" y2="240" />
+    <line x1="0" y1="360" x2="1280" y2="360" />
+    <line x1="0" y1="480" x2="1280" y2="480" />
+    <line x1="0" y1="600" x2="1280" y2="600" />
+    <line x1="160" y1="0" x2="160" y2="720" />
+    <line x1="320" y1="0" x2="320" y2="720" />
+    <line x1="480" y1="0" x2="480" y2="720" />
+    <line x1="640" y1="0" x2="640" y2="720" />
+    <line x1="800" y1="0" x2="800" y2="720" />
+    <line x1="960" y1="0" x2="960" y2="720" />
+    <line x1="1120" y1="0" x2="1120" y2="720" />
+  </g>
+
+  <!-- Center Divider Glow -->
+  <line x1="640" y1="70" x2="640" y2="650" stroke="#60a5fa" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 8" />
+
+  <!-- LEFT PANEL: LAB 1 - AI HALLUCINATION AUDIT (Y7) -->
+  <g filter="url(#shadowCard)">
+    <rect x="64" y="76" width="536" height="568" rx="22" fill="url(#cardGlass)" stroke="#60a5fa" stroke-opacity="0.28" stroke-width="1.5" />
+  </g>
+  <rect x="92" y="106" width="168" height="32" rx="16" fill="#1c3f82" fill-opacity="0.7" stroke="#93c5fd" stroke-opacity="0.4" />
+  <text x="176" y="127" text-anchor="middle" fill="#bfdbfe" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">LAB 1 · Y7 AI AUDIT</text>
+  <text x="92" y="176" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="800">Soi Lỗi Ảo Giác (Hallucination)</text>
+
+  <!-- Code Editor Card -->
+  <rect x="92" y="202" width="480" height="218" rx="14" fill="#030816" stroke="#60a5fa" stroke-opacity="0.25" stroke-width="1.2" />
+  <circle cx="116" cy="224" r="5" fill="#f87171" />
+  <circle cx="134" cy="224" r="5" fill="#fbbf24" />
+  <circle cx="152" cy="224" r="5" fill="#34d399" />
+  <text x="176" y="228" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">AI_Generated_LoginTest.cs</text>
+
+  <!-- Highlighted Bad Code Lines -->
+  <rect x="108" y="246" width="448" height="38" rx="8" fill="#7f1d1d" fill-opacity="0.38" stroke="#f87171" stroke-opacity="0.55" />
+  <text x="122" y="270" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="13">By.Id("btn-submit-login")  // Bịa locator</text>
+  <circle cx="536" cy="265" r="11" fill="url(#redGrad)" />
+  <path d="M532 261 L540 269 M540 261 L532 269" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+
+  <rect x="108" y="294" width="448" height="38" rx="8" fill="#7f1d1d" fill-opacity="0.38" stroke="#f87171" stroke-opacity="0.55" />
+  <text x="122" y="318" fill="#fecaca" font-family="JetBrains Mono, monospace" font-size="13">Thread.Sleep(3000);        // Cấm ở Y3</text>
+  <circle cx="536" cy="313" r="11" fill="url(#redGrad)" />
+  <path d="M532 309 L540 317 M540 309 L532 317" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+
+  <rect x="108" y="342" width="448" height="38" rx="8" fill="#064e3b" fill-opacity="0.42" stroke="#34d399" stroke-opacity="0.6" />
+  <text x="122" y="366" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="13">WaitAndClick(_loginBtn);   // Chuẩn POM</text>
+  <circle cx="536" cy="361" r="11" fill="url(#greenGrad)" />
+  <path d="M531 361 L534.5 364.5 L541 357.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Inspection Shield + Magnifier Visual -->
+  <g transform="translate(92, 444)">
+    <rect x="0" y="0" width="480" height="170" rx="14" fill="#0d2045" fill-opacity="0.65" stroke="#60a5fa" stroke-opacity="0.25" />
+    <!-- Shield Icon -->
+    <g transform="translate(36, 30)" filter="url(#glowBlue)">
+      <path d="M48 6 L88 22 V56 C88 82 70 100 48 110 C26 100 8 82 8 56 V22 Z" fill="#1c3f82" fill-opacity="0.85" stroke="#93c5fd" stroke-width="2.5" />
+      <path d="M32 58 L44 70 L66 44" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <text x="156" y="48" fill="#93c5fd" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700">CHECKLIST THẨM ĐỊNH 6 ĐIỂM</text>
+    <text x="156" y="76" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14">• Đối chiếu 100% locator trên DOM thật (F12)</text>
+    <text x="156" y="102" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14">• Loại bỏ tuyệt đối Thread.Sleep &amp; Assert giả</text>
+    <text x="156" y="128" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="14">• Phân loại GIỮ / SỬA / BỎ (&gt;= 3 ca loại)</text>
+  </g>
+
+  <!-- RIGHT PANEL: LAB 2 - PARALLEL EXECUTION (Y6) -->
+  <g filter="url(#shadowCard)">
+    <rect x="680" y="76" width="536" height="568" rx="22" fill="url(#cardGlass)" stroke="#60a5fa" stroke-opacity="0.28" stroke-width="1.5" />
+  </g>
+  <rect x="708" y="106" width="194" height="32" rx="16" fill="#1c3f82" fill-opacity="0.7" stroke="#93c5fd" stroke-opacity="0.4" />
+  <text x="805" y="127" text-anchor="middle" fill="#bfdbfe" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">LAB 2 · Y6 PARALLEL RUN</text>
+  <text x="708" y="176" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="800">Chạy Song Song 3 Luồng Độc Lập</text>
+
+  <!-- Sequential Comparison Bar -->
+  <rect x="708" y="202" width="480" height="84" rx="14" fill="#030816" stroke="#60a5fa" stroke-opacity="0.2" />
+  <text x="728" y="230" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">Chạy tuần tự (1 Driver · 1 Thread)</text>
+  <text x="1168" y="230" text-anchor="end" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">~ 36.0s</text>
+  <rect x="728" y="246" width="440" height="18" rx="9" fill="#1e293b" />
+  <rect x="728" y="246" width="420" height="18" rx="9" fill="url(#redGrad)" fill-opacity="0.78" />
+
+  <!-- 3 Parallel Fixture Tracks -->
+  <rect x="708" y="304" width="480" height="202" rx="14" fill="#030816" stroke="#34d399" stroke-opacity="0.35" />
+  <text x="728" y="332" fill="#a7f3d0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">ParallelScope.Fixtures (3 Instance Driver độc lập)</text>
+  <text x="1168" y="332" text-anchor="end" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">~ 13.5s (-62%)</text>
+
+  <!-- Thread 1 -->
+  <g transform="translate(728, 352)">
+    <rect x="0" y="0" width="134" height="32" rx="8" fill="#132c5e" stroke="#60a5fa" stroke-opacity="0.5" />
+    <text x="67" y="21" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="12">LoginTests</text>
+    <rect x="148" y="8" width="256" height="16" rx="8" fill="#1e293b" />
+    <rect x="148" y="8" width="198" height="16" rx="8" fill="url(#iceGrad)" />
+    <circle cx="426" cy="16" r="11" fill="url(#greenGrad)" />
+    <path d="M421 16 L424.5 19.5 L431 12.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Thread 2 -->
+  <g transform="translate(728, 400)">
+    <rect x="0" y="0" width="134" height="32" rx="8" fill="#132c5e" stroke="#60a5fa" stroke-opacity="0.5" />
+    <text x="67" y="21" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="12">CartTests</text>
+    <rect x="148" y="8" width="256" height="16" rx="8" fill="#1e293b" />
+    <rect x="148" y="8" width="170" height="16" rx="8" fill="url(#iceGrad)" />
+    <circle cx="426" cy="16" r="11" fill="url(#greenGrad)" />
+    <path d="M421 16 L424.5 19.5 L431 12.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Thread 3 -->
+  <g transform="translate(728, 448)">
+    <rect x="0" y="0" width="134" height="32" rx="8" fill="#132c5e" stroke="#60a5fa" stroke-opacity="0.5" />
+    <text x="67" y="21" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="12">CheckoutTests</text>
+    <rect x="148" y="8" width="256" height="16" rx="8" fill="#1e293b" />
+    <rect x="148" y="8" width="224" height="16" rx="8" fill="url(#greenGrad)" />
+    <circle cx="426" cy="16" r="11" fill="url(#greenGrad)" />
+    <path d="M421 16 L424.5 19.5 L431 12.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Bottom Metrics Strip -->
+  <g transform="translate(708, 526)">
+    <rect x="0" y="0" width="232" height="88" rx="14" fill="#0d2045" fill-opacity="0.7" stroke="#60a5fa" stroke-opacity="0.25" />
+    <text x="20" y="34" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">2.6x Nhanh Hơn</text>
+    <text x="20" y="62" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">LevelOfParallelism(3)</text>
+
+    <rect x="248" y="0" width="232" height="88" rx="14" fill="#0d2045" fill-opacity="0.7" stroke="#34d399" stroke-opacity="0.3" />
+    <text x="268" y="34" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">Zero Race</text>
+    <text x="268" y="62" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="13">Không dùng static Driver</text>
+  </g>
+</svg>
